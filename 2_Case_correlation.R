@@ -12,6 +12,10 @@ library(ggplot2)
 library(reshape2)
 library(ggpubr)
 
+#===============================
+# 📂 1. Load Raw Count Data
+#===============================
+
 data <- read.table("Path_to_the_file/raw_counts.txt", header=TRUE, 
                    sep="\t", check.names = FALSE)
 
@@ -155,5 +159,6 @@ write_xlsx(
   ),
   "Path_to_the_file/GeneExpression_TGHDL_case_withCor.xlsx"
 )
+
 
 
