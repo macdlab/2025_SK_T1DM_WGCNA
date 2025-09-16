@@ -27,7 +27,9 @@ colnames(data) <- sub("_.*", "", colnames(data))
 phenodata<- read.csv("Path_to_the_file/Compiled_phenodata.csv")
 rownames(phenodata)<- phenodata$DMB
 
-# Filter out healthy controls (assuming 'SampleID' column has identifiers and healthy controls have 'GS' in them)
+#===============================
+# 🧪 3. Process Case (T1DM) Samples Only
+#===============================
 phenodata_filtered <- phenodata[!grepl("^GS", phenodata$DMB), ]
 data <- data[!grepl("^GS", colnames(data))]
 
@@ -165,6 +167,7 @@ write_xlsx(
   ),
   "Path_to_the_file/GeneExpression_TGHDL_case_withCor.xlsx"
 )
+
 
 
 
