@@ -63,6 +63,10 @@ vsd_case_adj <- removeBatchEffect(vsd,
                                   batch = phenodata_filtered$Batch_merged,
                                   covariates = design_case[, -1])
 
+#===============================
+# 🎯 Define Genes of Interest
+#===============================
+
 genes_of_interest <- c("MEA1", "TEX264", "EDF1", "RALY", "MRPL28",
                        "DRAP1", "NUDT1", "PSENEN", "PRDX5", "PIN1",
                        "XYLT2", "AAAS", "DMWD", "POMGNT1", "ZNF133")
@@ -161,6 +165,7 @@ write_xlsx(
   ),
   "Path_to_the_file/GeneExpression_TGHDL_case_withCor.xlsx"
 )
+
 
 
 
