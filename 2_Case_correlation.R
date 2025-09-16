@@ -21,7 +21,9 @@ data <- read.table("Path_to_the_file/raw_counts.txt", header=TRUE,
 
 colnames(data) <- sub("_.*", "", colnames(data))
 
-# read phenodata
+#===============================
+# 🧬 2. Load and Prepare Phenotype Data
+#===============================
 phenodata<- read.csv("Path_to_the_file/Compiled_phenodata.csv")
 rownames(phenodata)<- phenodata$DMB
 
@@ -159,6 +161,7 @@ write_xlsx(
   ),
   "Path_to_the_file/GeneExpression_TGHDL_case_withCor.xlsx"
 )
+
 
 
 
