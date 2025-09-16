@@ -1,3 +1,6 @@
+#===============================
+# 📦 Load Required Libraries
+#===============================
 library(tibble)
 library(WGCNA)
 library(dplyr)
@@ -152,4 +155,5 @@ write_xlsx(
   ),
   "Path_to_the_file/GeneExpression_TGHDL_case_withCor.xlsx"
 )
+
 
