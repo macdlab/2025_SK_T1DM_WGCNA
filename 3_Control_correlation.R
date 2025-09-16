@@ -2,7 +2,7 @@
 # 📦 Load Required Libraries
 #===============================
 getwd()
-setwd("D:/WGCNA_data/Signed_WGCNA_results/Case_Control_analysis")
+setwd("Path_to_the_file/Case_Control_analysis")
 
 library(tibble)
 library(WGCNA)
@@ -19,13 +19,13 @@ library(ggpubr)
 # 📂 1. Load Raw Count Data
 #===============================
 
-data <- read.table("D:/WGCNA_data/Data_T1DM/raw_counts.txt", 
+data <- read.table("Path_to_the_file/raw_counts.txt", 
                    header = TRUE, sep = "\t", check.names = FALSE)
 
 #===============================
 # 🧬 2. Load and Prepare Phenotype Data
 #===============================
-phenodata <- read.csv("D:/WGCNA_data/Phenodata_T1DM/Compiled_phenodata.csv")
+phenodata <- read.csv("Path_to_the_file/Compiled_phenodata.csv")
 
 # Create trait: eIS_TG/HDL_C
 phenodata$TG_HDL_C <- phenodata$TG_mg_dL / phenodata$HDL_mg_dL
@@ -96,3 +96,4 @@ ggscatter(plot_data, x = "TG_HDL_C", y = "Expression",
           facet.by = "Gene", scales = "free_y",
           xlab = "TG/HDL_C", ylab = "Expression (VST)",
           title = "Correlation: Gene Expression vs eIS (Control Samples)")
+
