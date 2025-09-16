@@ -16,13 +16,13 @@ library(dplyr)
 library(limma) # version 3.62.2
 library(BiocManager) # 1.30.25
 
-data <- read.table("D:/WGCNA_data/Data_T1DM/raw_counts.txt", header=TRUE, 
+data <- read.table("Path_to_the_file/raw_counts.txt", header=TRUE, 
                    sep="\t", check.names = FALSE)
 
 colnames(data) <- sub("_.*", "", colnames(data))
 
 # read phenodata
-phenodata<- read.csv("D:/WGCNA_data/Phenodata_T1DM/Compiled_phenodata.csv")
+phenodata<- read.csv("Path_to_the_file/Compiled_phenodata.csv")
 rownames(phenodata)<- phenodata$DMB
 
 # Filter out healthy controls (assuming 'SampleID' column has identifiers and healthy controls have 'GS' in them)
@@ -44,10 +44,10 @@ data_reordered <- data[, ordered_samples, drop=FALSE]
 colnames(data_reordered)
 rownames(phenodata_filtered)
 
-write.table(data_reordered, "D:/WGCNA_data/Signed_WGCNA_results/reordered_raw_counts.txt", 
+write.table(data_reordered, "Path_to_the_file/reordered_raw_counts.txt", 
             sep="\t", row.names=TRUE, quote=FALSE)
 
-write.csv(phenodata_filtered, file = "D:/WGCNA_data/Signed_WGCNA_results/phenodata_filtered.csv")
+write.csv(phenodata_filtered, file = "Path_to_the_file/phenodata_filtered.csv")
 
 #-------------------------------------------------------------------------------------
 
@@ -63,10 +63,10 @@ library(edgeR)
 library(preprocessCore)
 library(ggplot2)
 
-data<- read.table("D:/WGCNA_data/Signed_WGCNA_results/reordered_raw_counts.txt", 
+data<- read.table("Path_to_the_file/reordered_raw_counts.txt", 
               sep="\t", header = TRUE, check.names = FALSE)
 
-phenodata<- read.csv("D:/WGCNA_data/Signed_WGCNA_results/phenodata_filtered.csv") # read phenodata
+phenodata<- read.csv("Path_to_the_file/phenodata_filtered.csv") # read phenodata
 
 #--------------------------------------------------------------------------------
 
@@ -95,59 +95,7 @@ coldata<- phenodata[c("DMB", "Batch", "Batch_merged", "Age_on_dt_sample_collectn
 
 data_filt <- data[apply(data, 1, function(x) mean(x == 0, na.rm = TRUE)) <= 0.90 & rowSums(data > 4) > 0, ]
 
-#--------------------------------------------------------------------------------------------
-
-library(corrplot)
-cor<-cor(coldata[, c("DOD_yrs", "BMI", "Age_on_dt_sample_collectn")], method = "spearman")
-corrplot(cor)
-lm<-lm(Duca_et_al_2016 ~ DOD_yrs + BMI + Age_on_dt_sample_collectn, data = coldata)
-vif(lm)
-library(MASS)
-stepAIC(lm, direction = "both")
-
-#------------------------------
-
-# zero_proportion <- apply(data, 1, function(x) mean(x == 0, na.rm = TRUE)) # 1 means rows i.e genes
-# genes_to_remove <- which(zero_proportion > 0.90)
-# data_prefilt <- data[-genes_to_remove, ]
-# data_filt <- as.data.frame(data_prefilt) # for cpm function
-# data_filt <- as.matrix(data_prefilt) # for vst or rlog function
- 
-# expression_threshold = 4
-# expression_above_threshold <- data > expression_threshold
-# genes_to_keep <- rowSums(expression_above_threshold) > 0
-# data_filt <- data[genes_to_keep, ]
- 
 # ------------------------------------------------------------------------------
-# NORMALISATION AND BATCH CORRECTION
-# ------------------------------------------------------------
-
-# METHOD 1:  USING CPM (library:edgeR)
-
-# data_filt <- cpm(data_filt, log=TRUE)
-# data_adj <- removeBatchEffect(data_filt, Batch = coldata$Batch, covariates=NULL[,-1]) 
-# design.Covariates <- model.matrix(~coldata$Batch)
-# data_adj1 <- removeBatchEffect(data_filt, group = NULL, design = design.covariates)
-# ----------------------------------------------------------------------
-
-# METHOD 2: USING QUANTILE NORMALIZATION (library:preprocessCore)
-
-# QST<- preprocessCore::normalize.quantiles(data_filt, copy = TRUE, keep.names = TRUE)
-# rownames( QST) <- rownames(data_filt)
-# colnames( QST) <- colnames(data_filt)
-# data_adj <- removeBatchEffect(QST, Batch = coldata$Batch, covariates=NULL[,-1])
- 
-# ------------------------------------------------------------------------
-
-# METHOD 3: USING DESEQ2 (library:DESeq2)
-# dds <- DESeqDataSetFromMatrix(countData = data_filt, 
-#                               colData = coldata, 
-#                               design = ~1)
-# dds <- DESeq(dds)
-# norm_count <- counts(dds, normalized = TRUE)
-# data_adj <- removeBatchEffect(norm_count, batch = coldata$Batch, covariates=NULL[,-1])
-# ------------------------------------------------------------------------------
-
 
 # METHOD 4: USING VST (library:DESeq2)
  data_filt <- as.matrix(data_filt) #requires matrix or DESeq object
@@ -677,4 +625,5 @@ text(MM_vals[highlightGenes], GS_vals[highlightGenes],
 # Threshold lines
 abline(h = GS_threshold, col = "darkgreen", lty = 2, lwd = 2)
 abline(v = MM_threshold, col = "darkgreen", lty = 2, lwd = 2)
+
 
