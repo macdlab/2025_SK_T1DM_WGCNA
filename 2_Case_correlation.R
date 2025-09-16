@@ -87,6 +87,10 @@ phenodata_filtered$eIS <- phenodata_filtered$Duca_et_al_2016
 # Merge with phenotype data
 merged_case <- merge(gene_data_case_t, phenodata_filtered[, c("SampleID", "eIS")], by = "SampleID")
 
+#===============================================================================
+# 📊 4. Plot Correlations
+#===============================================================================
+
 # Melt to long format
 plot_data_case <- melt(merged_case, id.vars = c("SampleID", "eIS"), 
                        variable.name = "Gene", value.name = "Expression")
@@ -136,6 +140,10 @@ merged_case_TGHDL <- merge(gene_data_case_t,
                            phenodata_filtered[, c("SampleID", "IR_TG_HDL")], 
                            by = "SampleID")
 
+#===============================================================================
+# 📊 4. Plot Correlations
+#===============================================================================
+                                  
 # Melt to long format
 plot_data_case_TGHDL <- melt(merged_case_TGHDL, 
                              id.vars = c("SampleID", "IR_TG_HDL"), 
@@ -167,6 +175,7 @@ write_xlsx(
   ),
   "Path_to_the_file/GeneExpression_TGHDL_case_withCor.xlsx"
 )
+
 
 
 
