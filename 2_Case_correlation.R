@@ -9,13 +9,13 @@ library(ggplot2)
 library(reshape2)
 library(ggpubr)
 
-data <- read.table("D:/WGCNA_data/Data_T1DM/raw_counts.txt", header=TRUE, 
+data <- read.table("Path_to_the_file/raw_counts.txt", header=TRUE, 
                    sep="\t", check.names = FALSE)
 
 colnames(data) <- sub("_.*", "", colnames(data))
 
 # read phenodata
-phenodata<- read.csv("D:/WGCNA_data/Phenodata_T1DM/Compiled_phenodata.csv")
+phenodata<- read.csv("Path_to_the_file/Compiled_phenodata.csv")
 rownames(phenodata)<- phenodata$DMB
 
 # Filter out healthy controls (assuming 'SampleID' column has identifiers and healthy controls have 'GS' in them)
@@ -105,7 +105,7 @@ write_xlsx(
     Expression_Long = plot_data_case,
     Correlations = cor_results
   ),
-  "D:/WGCNA_data/GeneExpression_eIS_case_withCor.xlsx"
+  "Path_to_the_file/GeneExpression_eIS_case_withCor.xlsx"
 )
 #--------------------------------------------------------------------------------------------------
 
@@ -150,5 +150,6 @@ write_xlsx(
     Expression_Long = plot_data_case_TGHDL,
     Correlations = cor_results_TGHDL
   ),
-  "D:/WGCNA_data/GeneExpression_TGHDL_case_withCor.xlsx"
+  "Path_to_the_file/GeneExpression_TGHDL_case_withCor.xlsx"
 )
+
