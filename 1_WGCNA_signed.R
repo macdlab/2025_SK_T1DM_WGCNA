@@ -119,14 +119,6 @@ data_filt <- data[apply(data, 1, function(x) mean(x == 0, na.rm = TRUE)) <= 0.90
 
  # -------------------------------------------------------------------------
 
-# METHOD 5: USING RLOG (library: DESeq2)
-# data_filt <- as.matrix(data_filt)
-# rld <- rlogTransformation(data_filt)
-# data_adj<-removeBatchEffect(rld, 
-#                            batch = coldata$Batch_merged, 
-#                            covariates = NULL[,-1])
- 
-# -------------------------------------------------------------------------
 # PCA FOR BATCH CORRECTION 
  library(ggplot2)
  batch_levels <- levels(factor(phenodata$Batch_merged))
@@ -397,7 +389,7 @@ geneInfo_duca = data.frame(colnames(datExpr),
 write.csv(geneInfo_duca, file = "eIS.csv")
 
 # -------------------------------------------------------------------------------------
-# EXPLORING MODULES ASSOCIATED WITH DUCA IR formula
+# EXPLORING MODULES ASSOCIATED WITH IR 
 
 module = "plum1"
 column = match(module, modNames);
@@ -625,5 +617,6 @@ text(MM_vals[highlightGenes], GS_vals[highlightGenes],
 # Threshold lines
 abline(h = GS_threshold, col = "darkgreen", lty = 2, lwd = 2)
 abline(v = MM_threshold, col = "darkgreen", lty = 2, lwd = 2)
+
 
 
