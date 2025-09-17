@@ -1,5 +1,5 @@
 getwd()
-setwd("D:/WGCNA_data/Signed_WGCNA_results")
+setwd("D:/Set_the_working_directory_in_your_computer")
 
 #-------------------------------------------------------------------------------
 # BiocManager::install("WGCNA", force = TRUE)
@@ -15,6 +15,12 @@ library(WGCNA) # version 1.73
 library(dplyr)
 library(limma) # version 3.62.2
 library(BiocManager) # 1.30.25
+library(DESeq2)
+library(edgeR)
+library(dplyr)
+library(edgeR)
+library(preprocessCore)
+library(ggplot2)
 
 data <- read.table("Path_to_the_file/raw_counts.txt", header=TRUE, 
                    sep="\t", check.names = FALSE)
@@ -55,13 +61,6 @@ write.csv(phenodata_filtered, file = "Path_to_the_file/phenodata_filtered.csv")
 # data is also rearranged for same sample sequence
 
 #-------------------------------------------------------------------------------------
-
-library(DESeq2)
-library(edgeR)
-library(dplyr)
-library(edgeR)
-library(preprocessCore)
-library(ggplot2)
 
 data<- read.table("Path_to_the_file/reordered_raw_counts.txt", 
               sep="\t", header = TRUE, check.names = FALSE)
@@ -617,6 +616,7 @@ text(MM_vals[highlightGenes], GS_vals[highlightGenes],
 # Threshold lines
 abline(h = GS_threshold, col = "darkgreen", lty = 2, lwd = 2)
 abline(v = MM_threshold, col = "darkgreen", lty = 2, lwd = 2)
+
 
 
 
