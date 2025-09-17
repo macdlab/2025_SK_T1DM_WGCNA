@@ -12,13 +12,11 @@ setwd("D:/Set_the_working_directory_in_your_computer")
 
 library(tibble)
 library(WGCNA) # version 1.73
-library(dplyr)
 library(limma) # version 3.62.2
 library(BiocManager) # 1.30.25
 library(DESeq2)
 library(edgeR)
 library(dplyr)
-library(edgeR)
 library(preprocessCore)
 library(ggplot2)
 
@@ -616,6 +614,7 @@ text(MM_vals[highlightGenes], GS_vals[highlightGenes],
 # Threshold lines
 abline(h = GS_threshold, col = "darkgreen", lty = 2, lwd = 2)
 abline(v = MM_threshold, col = "darkgreen", lty = 2, lwd = 2)
+
 
 
 
