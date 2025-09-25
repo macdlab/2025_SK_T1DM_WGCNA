@@ -21,12 +21,12 @@ library(preprocessCore)
 library(ggplot2)
 
 data <- read.table("Path_to_the_file/raw_counts.txt", header=TRUE, 
-                   sep="\t", check.names = FALSE)
+                   sep="\t", check.names = FALSE) # dim 59050    70
 
 colnames(data) <- sub("_.*", "", colnames(data))
 
 # read phenodata
-phenodata<- read.csv("Path_to_the_file/Compiled_phenodata.csv")
+phenodata<- read.csv("Path_to_the_file/Compiled_phenodata.csv") # dim 70 107
 rownames(phenodata)<- phenodata$DMB
 
 # Filter out healthy controls (assuming 'SampleID' column has identifiers and healthy controls have 'GS' in them)
@@ -61,9 +61,9 @@ write.csv(phenodata_filtered, file = "Path_to_the_file/phenodata_filtered.csv")
 #-------------------------------------------------------------------------------------
 
 data<- read.table("Path_to_the_file/reordered_raw_counts.txt", 
-              sep="\t", header = TRUE, check.names = FALSE)
+              sep="\t", header = TRUE, check.names = FALSE) # dim 59050    43
 
-phenodata<- read.csv("Path_to_the_file/phenodata_filtered.csv") # read phenodata
+phenodata<- read.csv("Path_to_the_file/phenodata_filtered.csv") # read phenodata dim 43 108
 
 #--------------------------------------------------------------------------------
 
@@ -112,7 +112,7 @@ data_filt <- data[apply(data, 1, function(x) mean(x == 0, na.rm = TRUE)) <= 0.90
                                batch = coldata$Batch_merged, 
                                covariates=design.covariates[,-1])
 
- write.csv(data_adj, file = "data_adj.csv")
+ write.csv(data_adj, file = "data_adj.csv") # dim 30549    43
 
  # -------------------------------------------------------------------------
 
@@ -614,6 +614,7 @@ text(MM_vals[highlightGenes], GS_vals[highlightGenes],
 # Threshold lines
 abline(h = GS_threshold, col = "darkgreen", lty = 2, lwd = 2)
 abline(v = MM_threshold, col = "darkgreen", lty = 2, lwd = 2)
+
 
 
 
