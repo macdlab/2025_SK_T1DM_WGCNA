@@ -20,15 +20,15 @@ library(ggpubr)
 #===============================
 
 data <- read.table("Path_to_the_file/raw_counts.txt", 
-                   header = TRUE, sep = "\t", check.names = FALSE)
+                   header = TRUE, sep = "\t", check.names = FALSE) # 59050:70
 
 #===============================
 # 🧬 2. Load and Prepare Phenotype Data
 #===============================
-phenodata <- read.csv("Path_to_the_file/Compiled_phenodata.csv")
+phenodata <- read.csv("Path_to_the_file/Compiled_phenodata.csv") # 70:107
 
 # Create trait: eIS_TG/HDL_C
-phenodata$TG_HDL_C <- phenodata$TG_mg_dL / phenodata$HDL_mg_dL
+phenodata$TG_HDL_C <- phenodata$TG_mg_dL / phenodata$HDL_mg_dL # dim 70:108
 
 #===============================
 # 🎯 Define Genes of Interest
@@ -43,14 +43,14 @@ genes_of_interest <- c("MEA1", "TEX264", "EDF1", "RALY", "MRPL28",
 
 # Select control samples
 selected_samples <- grep("^GS", colnames(data), value = TRUE)
-phenodata_sub <- phenodata[grepl("^GS", phenodata$DMB), ]
+phenodata_sub <- phenodata[grepl("^GS", phenodata$DMB), ]  # dim 20:108
 
 # Subset expression data
-data_sub <- data[, selected_samples]
+data_sub <- data[, selected_samples] # dim 59050:20
 
 # Filter genes
 data_filt <- data_sub[apply(data_sub, 1, function(x) mean(x == 0)) <= 0.90 &
-                        rowSums(data_sub > 4) > 0, ]
+                        rowSums(data_sub > 4) > 0, ] # dim 29364:20
 data_filt <- as.matrix(data_filt)
 
 # VST normalization
@@ -80,7 +80,7 @@ gene_data_t$SampleID <- rownames(gene_data_t)
 
 # Merge expression and trait
 merged_data <- merge(gene_data_t, phenodata_sub[, c("SampleID", "TG_HDL_C")],
-                     by = "SampleID")
+                     by = "SampleID") # dim 20:17
 
 # Reshape for plotting
 plot_data <- melt(merged_data, id.vars = c("SampleID", "TG_HDL_C"),
@@ -96,4 +96,5 @@ ggscatter(plot_data, x = "TG_HDL_C", y = "Expression",
           facet.by = "Gene", scales = "free_y",
           xlab = "TG/HDL_C", ylab = "Expression (VST)",
           title = "Correlation: Gene Expression vs eIS (Control Samples)")
+
 
