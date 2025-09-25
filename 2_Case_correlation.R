@@ -17,21 +17,21 @@ library(ggpubr)
 #===============================
 
 data <- read.table("Path_to_the_file/raw_counts.txt", header=TRUE, 
-                   sep="\t", check.names = FALSE)
+                   sep="\t", check.names = FALSE) # dim 59050:70
 
 colnames(data) <- sub("_.*", "", colnames(data))
 
 #===============================
 # 🧬 2. Load and Prepare Phenotype Data
 #===============================
-phenodata<- read.csv("Path_to_the_file/Compiled_phenodata.csv")
+phenodata<- read.csv("Path_to_the_file/Compiled_phenodata.csv") # dim 70:107
 rownames(phenodata)<- phenodata$DMB
 
 #===============================
 # 🧪 3. Process Case (T1DM) Samples Only
 #===============================
-phenodata_filtered <- phenodata[!grepl("^GS", phenodata$DMB), ]
-data <- data[!grepl("^GS", colnames(data))]
+phenodata_filtered <- phenodata[!grepl("^GS", phenodata$DMB), ] # dim 50:107
+data <- data[!grepl("^GS", colnames(data))] # dim 59050:50
 
 # removing outliers from both count matrix and phenodata of cases
 outlier_samples <- c("1075", "286", "7", "52", "5", "302", "252") #on the basis of wgcna sample cluster
@@ -74,7 +74,7 @@ genes_of_interest <- c("MEA1", "TEX264", "EDF1", "RALY", "MRPL28",
                        "XYLT2", "AAAS", "DMWD", "POMGNT1", "ZNF133")
 
 gene_data_case <- vsd_case_adj[rownames(vsd_case_adj) %in% genes_of_interest, ]
-gene_data_case_t <- as.data.frame(t(gene_data_case))
+gene_data_case_t <- as.data.frame(t(gene_data_case)) # dim 43:15
 
 # Add sample IDs as a column for merging
 gene_data_case_t$SampleID <- rownames(gene_data_case_t)
@@ -85,7 +85,7 @@ phenodata_filtered$eIS <- phenodata_filtered$Duca_et_al_2016
 
   
 # Merge with phenotype data
-merged_case <- merge(gene_data_case_t, phenodata_filtered[, c("SampleID", "eIS")], by = "SampleID")
+merged_case <- merge(gene_data_case_t, phenodata_filtered[, c("SampleID", "eIS")], by = "SampleID") # dim 43:17
 
 #===============================================================================
 # 📊 4. Plot Correlations
@@ -93,7 +93,7 @@ merged_case <- merge(gene_data_case_t, phenodata_filtered[, c("SampleID", "eIS")
 
 # Melt to long format
 plot_data_case <- melt(merged_case, id.vars = c("SampleID", "eIS"), 
-                       variable.name = "Gene", value.name = "Expression")
+                       variable.name = "Gene", value.name = "Expression") # dim 645:4
 
 library(ggpubr)
 library(dplyr)
@@ -133,12 +133,12 @@ write_xlsx(
 #--------------------------------------------------------------------------------------------------
 
 # Use TG/HDL as IR marker
-phenodata_filtered$IR_TG_HDL <- phenodata_filtered$TG_mg_dL / phenodata_filtered$HDL_mg_dL
+phenodata_filtered$IR_TG_HDL <- phenodata_filtered$TG_mg_dL / phenodata_filtered$HDL_mg_dL # dim 43:110
 
 # Merge with phenotype data
 merged_case_TGHDL <- merge(gene_data_case_t, 
                            phenodata_filtered[, c("SampleID", "IR_TG_HDL")], 
-                           by = "SampleID")
+                           by = "SampleID") # dim 43:17
 
 #===============================================================================
 # 📊 4. Plot Correlations
@@ -175,6 +175,7 @@ write_xlsx(
   ),
   "Path_to_the_file/GeneExpression_TGHDL_case_withCor.xlsx"
 )
+
 
 
 
